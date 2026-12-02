@@ -1,0 +1,6 @@
+.claude/
+docs/screenshots/
+.DS_Store
+Thumbs.db
+node_modules/
+assets/trabalhos/t03.webp

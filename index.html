@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rob Tattoo — Tattoo Studio | Fine line, Aquarela, Fauna & Flora Brasileira</title>
+<meta name="description" content="Rob Tattoo Studio — tatuador e professor especialista em fine line, aquarela e fauna & flora brasileira. São Paulo - Capital.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="Rob Tattoo — Tattoo Studio">
+<meta property="og:description" content="Fine line • Aquarela • Fauna & Flora Brasileira — SP Capital">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --ink:#0c0b0a; --gold:#d4a95a; --gold-l:#f5dc9f; --gold-d:#9c6d2b;
+  --text:#e9e2d4; --muted:#a59c8b; --line:rgba(212,169,90,.22);
+  --grad:linear-gradient(110deg,#8f6224 0%,#d9ad5f 22%,#fbe6b0 42%,#c99446 60%,#f3d491 78%,#8f6224 100%);
+  --nav-h:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:Montserrat,system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gold);color:#000}
+
+/* ---------- fixed background: black panther fur + gold ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 30%,#14100a 0%,#070605 45%,#030303 100%)}
+.bg::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(55% 40% at 50% 60%,rgba(0,0,0,.5),transparent 70%),
+             radial-gradient(140% 100% at 50% 50%,transparent 60%,rgba(0,0,0,.65) 100%)}
+#sparks{position:absolute;inset:0;width:100%;height:100%}
+.fur{position:absolute;inset:-600px -40px;background-color:#0a0908;background-size:576px 576px;opacity:0;transition:opacity 1.6s ease;will-change:transform}
+.fur.on{opacity:1}
+.light{position:absolute;inset:0;background:radial-gradient(75% 55% at 50% 12%,rgba(255,205,130,.09),transparent 70%),radial-gradient(50% 40% at 85% 90%,rgba(212,169,90,.06),transparent 70%);mix-blend-mode:screen}
+.sheen{position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,rgba(255,215,140,.05) 47%,rgba(255,230,170,.10) 50%,rgba(255,215,140,.05) 53%,transparent 58%);mix-blend-mode:screen;animation:sheen 16s ease-in-out infinite alternate}
+@keyframes sheen{from{transform:translateX(-28%)}to{transform:translateX(28%)}}
+.cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(230,180,90,.13),transparent 65%);pointer-events:none;z-index:1;
+  transform:translate3d(-999px,-999px,0);transition:opacity .4s;mix-blend-mode:screen}
+@media (hover:none){.cursor-glow{display:none}}
+
+main,header,footer{position:relative;z-index:2}
+
+/* ---------- utilities ---------- */
+.container{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.gold{background:var(--grad);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+.script.gold{padding:.18em .32em .26em .2em;margin:0 -.32em 0 -.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.eyebrow{font-family:Cinzel,serif;letter-spacing:.35em;text-transform:uppercase;font-size:.72rem;color:var(--gold);display:flex;align-items:center;gap:.9rem}
+.eyebrow::before,.eyebrow::after{content:"";height:1px;width:42px;background:linear-gradient(90deg,transparent,var(--gold))}
+.eyebrow::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.eyebrow.center{justify-content:center}
+h2{font-family:Cinzel,serif;font-weight:500;font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.15;letter-spacing:.02em;margin:.7rem 0 1rem}
+h2 .script{font-size:1.35em;text-transform:none;letter-spacing:0;line-height:1}
+h2{overflow-wrap:anywhere}
+.lead{color:var(--muted);max-width:60ch}
+section{padding:clamp(4.5rem,10vw,8rem) 0}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 1.7rem;min-height:52px;
+  font-family:Cinzel,serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;border-radius:999px;overflow:hidden;isolation:isolate;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-gold{color:#120d05;background:var(--grad);background-size:220% 100%;font-weight:600;box-shadow:0 10px 40px -12px rgba(212,169,90,.6);animation:shine 6s linear infinite}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 50px -10px rgba(230,185,100,.75)}
+.btn-ghost{border:1px solid var(--line);color:var(--gold-l);backdrop-filter:blur(6px);background:rgba(10,8,5,.35)}
+.btn-ghost::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent,rgba(245,220,160,.18),transparent);transform:translateX(-100%);transition:transform .7s}
+.btn-ghost:hover{border-color:var(--gold)}
+.btn-ghost:hover::before{transform:translateX(100%)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:50;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(5,5,5,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--line)}
+.nav .container{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand img{height:44px;width:auto}
+.menu{display:flex;align-items:center;gap:2rem;list-style:none}
+.menu a{font-family:Cinzel,serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text);position:relative;padding:.4rem 0}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--grad);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{padding:.7rem 1.2rem;min-height:42px;font-size:.7rem}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:1.5px;background:var(--gold-l);transition:transform .4s,opacity .3s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:27px}
+.menu-open .burger span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:grid;place-items:end center;text-align:center;padding:calc(var(--nav-h) + 2rem) 0 clamp(3rem,8vh,5.5rem)}
+.hero-inner{display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.hero-logo{width:min(470px,78vw,62svh);filter:drop-shadow(0 0 30px rgba(212,169,90,.25));opacity:0;transform:scale(.94);animation:logoIn 1.8s 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes logoIn{to{opacity:1;transform:none}}
+.hero .tag{font-family:Cinzel,serif;letter-spacing:.42em;text-transform:uppercase;font-size:clamp(.66rem,1.6vw,.82rem);color:var(--gold-l)}
+.hero .tag,.hero .actions{opacity:0;animation:fadeUp 1.2s ease forwards}
+.hero .tag{animation-delay:2.4s}.hero .actions{animation-delay:2.7s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.actions{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin-top:.4rem}
+.scroll-cue{position:absolute;left:50%;bottom:1.1rem;transform:translateX(-50%);width:22px;height:36px;border:1px solid var(--line);border-radius:12px;opacity:.7}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:2px;height:7px;margin-left:-1px;border-radius:2px;background:var(--gold);animation:cue 2s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+
+/* ---------- about ---------- */
+.about{background:linear-gradient(180deg,rgba(5,5,5,.25),rgba(5,5,5,.55));overflow:hidden}
+.about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2.5rem,6vw,6rem);align-items:center}
+.portrait{position:relative;width:min(420px,100%);aspect-ratio:1;margin-inline:auto}
+.portrait .ring{position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 12%,#f5dc9f 20%,#9c6d2b 32%,transparent 40% 62%,#d4a95a 74%,transparent 84%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));animation:spin 10s linear infinite}
+.portrait .ring.r2{inset:-30px;opacity:.45;animation-duration:18s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:saturate(.95) contrast(1.05);box-shadow:0 0 0 1px var(--line),0 30px 80px -20px rgba(212,169,90,.35)}
+.portrait .badge{position:absolute;right:2%;bottom:6%;background:rgba(8,6,3,.85);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:999px;padding:.55rem 1rem;font-family:Cinzel,serif;font-size:.7rem;letter-spacing:.18em;color:var(--gold-l);display:flex;gap:.5rem;align-items:center}
+.portrait .badge i{width:8px;height:8px;border-radius:50%;background:var(--gold-l);box-shadow:0 0 10px var(--gold)}
+.about p+p{margin-top:1rem}
+.signature{font-size:clamp(2.6rem,6vw,3.6rem);margin-top:1.4rem;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem}
+.chip{border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;font-size:.78rem;letter-spacing:.06em;color:var(--gold-l);background:rgba(212,169,90,.05)}
+
+/* ---------- styles ---------- */
+.styles{background:rgba(5,5,5,.55)}
+.head-center{text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:clamp(2.5rem,6vw,4rem)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
+.card{position:relative;padding:2.1rem 1.6rem 1.9rem;border-radius:20px;background:linear-gradient(160deg,rgba(28,22,13,.7),rgba(10,9,7,.85));border:1px solid var(--line);overflow:hidden;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,#f5dc9f 85%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .5s}
+.card:hover{transform:translateY(-8px)}
+.card:hover::before{opacity:1;animation:rot 3s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rot{to{--a:360deg}}
+.card .ico{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);margin-bottom:1.3rem;color:var(--gold)}
+.card .ico svg{width:26px;height:26px}
+.card h3{font-family:Cinzel,serif;font-weight:500;font-size:1.15rem;letter-spacing:.06em;margin-bottom:.5rem;color:var(--gold-l)}
+.card p{font-size:.9rem;color:var(--muted)}
+.card .num{position:absolute;top:1rem;right:1.3rem;font-family:Cinzel,serif;font-size:2.6rem;color:rgba(212,169,90,.09)}
+
+/* ---------- 3D machine ---------- */
+.machine{background:linear-gradient(180deg,rgba(5,5,5,.55),rgba(5,5,5,.35));overflow:hidden}
+.machine-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.feats{list-style:none;margin-top:1.8rem;display:grid;gap:.9rem}
+.feats li{display:flex;align-items:center;gap:1rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:14px;background:rgba(212,169,90,.04);font-size:.92rem}
+.feats b{font-family:Cinzel,serif;font-weight:500;font-size:1.05rem}
+.m3d{position:relative;aspect-ratio:1;width:100%;max-width:min(560px,70svh);margin-inline:auto;touch-action:pan-y}
+.m3d canvas{position:relative;width:100%!important;height:100%!important;display:block;cursor:grab}
+.m3d .halo{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(212,169,90,.22),rgba(212,169,90,.05) 45%,transparent 70%)}
+.m3d .halo::before,.m3d .halo::after{content:"";position:absolute;inset:6%;border-radius:50%;border:1px solid rgba(212,169,90,.25)}
+.m3d .halo::after{inset:-4%;border-style:dashed;border-color:rgba(212,169,90,.18);animation:spin 40s linear infinite}
+@media (max-width:860px){
+  .machine-grid{grid-template-columns:1fr;text-align:center}
+  .machine .eyebrow{justify-content:center}.machine .lead{margin-inline:auto}
+  .feats{text-align:left;max-width:420px;margin-inline:auto}
+  .m3d{max-width:420px;order:-1}
+}
+
+/* ---------- gallery ---------- */
+.gallery{background:linear-gradient(180deg,rgba(5,5,5,.35),rgba(5,5,5,.6))}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:2.2rem}
+.filters button{padding:.6rem 1.15rem;border:1px solid var(--line);border-radius:999px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:all .35s;min-height:42px}
+.filters button:hover{color:var(--gold-l);border-color:var(--gold)}
+.filters button.on{background:var(--grad);background-size:200% 100%;color:#120d05;border-color:transparent;font-weight:600}
+.carousel{position:relative}
+.car-viewport{overflow:hidden;touch-action:pan-y;cursor:grab;padding:.6rem 0;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.car-viewport.dragging{cursor:grabbing}
+.car-viewport.dragging .tile{pointer-events:none}
+.car-track{display:flex;gap:clamp(.6rem,1.4vw,1.1rem);width:max-content;will-change:transform;transition:opacity .25s}
+.car-track.swap{opacity:0}
+.car-track .tile{flex:0 0 clamp(210px,22vw,300px)}
+.car-nav{position:absolute;top:50%;z-index:3;width:50px;height:50px;margin-top:-25px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+  color:var(--gold-l);background:rgba(10,8,5,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .3s,transform .3s}
+.car-nav:hover{border-color:var(--gold);transform:scale(1.07)}
+.car-nav.prev{left:-6px}.car-nav.next{right:-6px}
+.car-nav svg{width:20px;height:20px}
+.car-hint{display:flex;justify-content:center;align-items:center;gap:.6rem;margin-top:1.1rem;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.car-hint i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);transition:opacity .3s}
+.carousel.paused .car-hint i{opacity:.25}
+.car-hint .h-touch{display:none}
+@media (hover:none){.car-hint .h-mouse{display:none}.car-hint .h-touch{display:inline}}
+.tile{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#111;transition:opacity .5s,transform .5s}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),filter .6s;filter:grayscale(.25) contrast(1.05)}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(212,169,90,.18);transition:box-shadow .5s;pointer-events:none}
+.tile .cap{position:absolute;inset:auto 0 0 0;padding:2.6rem 1rem .9rem;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;justify-content:space-between;align-items:flex-end;gap:.5rem;
+  transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.tile .cap b{font-family:Cinzel,serif;font-weight:500;font-size:.85rem;letter-spacing:.06em;color:var(--gold-l)}
+.tile .cap small{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.tile .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,226,160,.22) 50%,transparent 65%);transform:translateX(-120%);transition:transform 1s;pointer-events:none}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.08);filter:none}
+.tile:hover::after,.tile:focus-visible::after{box-shadow:inset 0 0 0 1px var(--gold),0 0 40px rgba(212,169,90,.25)}
+.tile:hover .cap,.tile:focus-visible .cap{transform:none}
+.tile:hover .shine{transform:translateX(120%)}
+.tile:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gallery .more{text-align:center;margin-top:2.6rem}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,3,3,.94);backdrop-filter:blur(10px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb figure{max-width:min(92vw,620px);max-height:86svh;display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.lb img{max-height:78svh;width:auto;max-width:100%;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 30px 90px rgba(0,0,0,.8);transform:scale(.96);transition:transform .45s}
+.lb.open img{transform:none}
+.lb figcaption{font-family:Cinzel,serif;color:var(--gold-l);letter-spacing:.1em;font-size:.9rem;text-align:center}
+.lb .x,.lb .nv{position:absolute;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold-l);background:rgba(10,8,5,.6);transition:border-color .3s,transform .3s}
+.lb .x:hover,.lb .nv:hover{border-color:var(--gold);transform:scale(1.06)}
+.lb .x{top:1rem;right:1rem}
+.lb .prev{left:1rem;top:50%;margin-top:-25px}.lb .next{right:1rem;top:50%;margin-top:-25px}
+.lb svg{width:20px;height:20px}
+
+/* ---------- process ---------- */
+.process{background:rgba(5,5,5,.6)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+.step{text-align:center;padding:0 .8rem}
+.step .n{width:68px;height:68px;margin:0 auto 1.3rem;border-radius:50%;display:grid;place-items:center;background:#0b0905;border:1px solid var(--gold);font-family:Cinzel,serif;font-size:1.4rem;color:var(--gold-l);position:relative;box-shadow:0 0 30px rgba(212,169,90,.2)}
+.step .n::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(212,169,90,.35);animation:spin 20s linear infinite}
+.step h3{font-family:Cinzel,serif;font-weight:500;font-size:1.15rem;color:var(--gold-l);margin-bottom:.4rem;letter-spacing:.06em}
+.step p{color:var(--muted);font-size:.92rem;max-width:32ch;margin-inline:auto}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;text-align:center;overflow:hidden;background:radial-gradient(70% 90% at 50% 50%,rgba(40,28,10,.45),rgba(5,5,5,.6) 70%)}
+.cta h2{font-size:clamp(2.1rem,6vw,4.2rem)}
+.cta .lead{margin:0 auto 2.2rem}
+.cta .actions{margin-top:0}
+.contact-list{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 2.4rem;margin-top:2.6rem;color:var(--muted);font-size:.9rem}
+.contact-list a,.contact-list span{display:flex;align-items:center;gap:.55rem;transition:color .3s}
+.contact-list a:hover{color:var(--gold-l)}
+.contact-list svg{width:18px;height:18px;color:var(--gold)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:#040404;padding:2.6rem 0 calc(2rem + env(safe-area-inset-bottom))}
+footer .container{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;flex-wrap:wrap}
+footer img{height:56px;width:auto}
+footer p{font-size:.8rem;color:var(--muted)}
+footer .credit a{color:var(--gold-l);border-bottom:1px solid var(--line);transition:border-color .3s}
+footer .credit a:hover{border-color:var(--gold)}
+.fab{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--grad);background-size:200% 100%;color:#120d05;
+  box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 0 rgba(212,169,90,.5);animation:pulse 2.6s infinite;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.fab.show{transform:scale(1)}
+.fab svg{width:26px;height:26px}
+@keyframes pulse{70%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 16px rgba(212,169,90,0)}100%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 0 rgba(212,169,90,0)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .car-track .tile{flex-basis:34vw}
+}
+@media (max-width:860px){
+  :root{--nav-h:64px}
+  .burger{display:block}
+  .nav .container > .btn{display:none}
+  .menu{position:fixed;inset:0;height:100svh;flex-direction:column;justify-content:center;gap:1.6rem;background:rgba(4,4,4,.97);backdrop-filter:blur(12px);
+    opacity:0;pointer-events:none;transition:opacity .45s;z-index:-1}
+  .menu a{font-size:1.05rem}
+  .menu li{transform:translateY(16px);opacity:0;transition:transform .5s,opacity .5s;transition-delay:calc(var(--i)*.06s)}
+  .menu-open .menu{opacity:1;pointer-events:auto}
+  .menu-open .menu li{transform:none;opacity:1}
+  .menu .m-cta{display:block}
+  .about-grid{grid-template-columns:1fr;text-align:center}
+  .about .eyebrow{justify-content:center}
+  .about .lead{margin-inline:auto}
+  .chips{justify-content:center}
+  .portrait{width:min(320px,78vw)}
+  .steps{grid-template-columns:1fr;gap:2.6rem}
+  .steps::before{top:34px;bottom:34px;left:50%;right:auto;width:1px;height:auto;background:linear-gradient(180deg,transparent,var(--gold),transparent);opacity:.25}
+  .step{background:rgba(5,5,5,.9);padding:.5rem .8rem}
+  footer .container{flex-direction:column;text-align:center}
+}
+@media (min-width:861px){.menu .m-cta{display:none}}
+@media (max-width:600px){
+  .car-track .tile{flex-basis:62vw}
+  .car-nav{width:42px;height:42px;margin-top:-21px}
+  .car-nav.prev{left:2px}.car-nav.next{right:2px}
+  .tile .cap{transform:none;padding:2rem .7rem .6rem}
+  .tile .cap small{display:none}
+  .tile .cap b{font-size:.74rem}
+  .cards{grid-template-columns:1fr}
+  .btn{width:100%}
+  .actions{width:100%;flex-direction:column}
+  .lb .nv{top:auto;bottom:1.2rem;margin-top:0}
+  .lb .prev{left:calc(50% - 62px)}.lb .next{right:calc(50% - 62px)}
+}
+@media (max-height:640px) and (min-width:601px){.hero-logo{width:min(340px,60vw)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ FIXED BACKGROUND: BLACK PANTHER FUR ============ -->
+<div class="bg" aria-hidden="true">
+  <div class="fur" id="fur"></div>
+  <div class="light"></div>
+  <div class="sheen"></div>
+  <canvas id="sparks"></canvas>
+</div>
+<div class="cursor-glow" id="glow" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="container">
+    <a href="#topo" class="brand" aria-label="Rob Tattoo — início"><img src="assets/logo.png" alt="Rob Tattoo Studio" width="61" height="44"></a>
+    <ul class="menu" id="menu">
+      <li style="--i:0"><a href="#sobre">Sobre</a></li>
+      <li style="--i:1"><a href="#estilos">Estilos</a></li>
+      <li style="--i:2"><a href="#trabalhos">Trabalhos</a></li>
+      <li style="--i:3"><a href="#como-funciona">Como funciona</a></li>
+      <li style="--i:4"><a href="#contato">Contato</a></li>
+      <li style="--i:5" class="m-cta"><a href="https://wa.me/5511975606334?text=Ol%C3%A1%20Rob!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20or%C3%A7amento%20de%20tattoo." target="_blank" rel="noopener" class="btn btn-gold">Agendar</a></li>
+    </ul>
+    <a href="https://wa.me/5511975606334?text=Ol%C3%A1%20Rob!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20or%C3%A7amento%20de%20tattoo." target="_blank" rel="noopener" class="btn btn-gold">Agendar</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-inner container">
+      <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Rob Tattoo — Tattoo Studio</h1>
+      <img class="hero-logo" src="assets/logo.png" alt="Rob Tattoo — Tattoo Studio" width="841" height="605">
+      <p class="tag">Arte na pele, para sempre</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="https://wa.me/5511975606334?text=Ol%C3%A1%20Rob!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20or%C3%A7amento%20de%20tattoo." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.37l-.36-.22-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></svg>
+          Agendar minha tattoo
+        </a>
+        <a class="btn btn-ghost" href="#trabalhos">Ver trabalhos</a>
+      </div>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"></span>
+  </section>
+
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="sobre">
+    <div class="container about-grid">
+      <div class="portrait rv">
+        <span class="ring r2"></span><span class="ring"></span>
+        <img src="assets/rob.webp" alt="Rob, tatuador do Rob Tattoo Studio" width="640" height="640" loading="lazy">
+        <span class="badge"><i></i>Agenda aberta</span>
+      </div>
+      <div>
+        <p class="eyebrow rv">O artista</p>
+        <h2 class="rv" style="--d:.1s">Rob <span class="gold">•</span> Tatuador<br><span class="script gold">&amp; professor</span></h2>
+        <p class="lead rv" style="--d:.2s">Artista e professor especialista, Rob transforma ideias em traços delicados e cheios de significado. Cada projeto é desenhado sob medida — respeitando o corpo, a história e o estilo de quem vai carregar a arte para sempre.</p>
+        <p class="lead rv" style="--d:.3s">Do fine line minimalista às composições florais com mandalas, passando pela aquarela e pela fauna e flora brasileira, o trabalho une técnica precisa e sensibilidade artística. Além do estúdio, Rob compartilha o que sabe em aulas e workshops.</p>
+        <div class="chips rv" style="--d:.4s">
+          <span class="chip">Fine line</span><span class="chip">Aquarela</span><span class="chip">Fauna &amp; Flora Brasileira</span><span class="chip">Aulas &amp; Workshops</span><span class="chip">📍 SP - Capital</span>
+        </div>
+        <p class="signature script gold rv" style="--d:.5s">Rob Tattoo</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STYLES ============ -->
+  <section class="styles" id="estilos">
+    <div class="container">
+      <div class="head-center">
+        <p class="eyebrow center rv">Especialidades</p>
+        <h2 class="rv" style="--d:.1s">Estilos que <span class="script gold">ganham vida</span></h2>
+      </div>
+      <div class="cards">
+        <article class="card rv">
+          <span class="num">01</span>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 20 19 5M15 5h4v4M4 20l2-5 3 3-5 2Z"/></svg></div>
+          <h3>Fine line</h3><p>Traços finos, precisos e elegantes. Delicadeza que envelhece bem na pele.</p>
+        </article>
+        <article class="card rv" style="--d:.1s">
+          <span class="num">02</span>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11Z"/><path d="M9.5 15.5a2.6 2.6 0 0 0 2.5 2"/></svg></div>
+          <h3>Aquarela</h3><p>Manchas e degradês que parecem pintados à mão, com cor e leveza.</p>
+        </article>
+        <article class="card rv" style="--d:.2s">
+          <span class="num">03</span>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10M12 14c-3 0-5-2-5-5 3 0 5 2 5 5Zm0-3c0-3 2-5 5-5 0 3-2 5-5 5Z"/><path d="M8 21h8"/></svg></div>
+          <h3>Fauna &amp; Flora</h3><p>Onças, aves, flores e folhagens brasileiras em composições exclusivas.</p>
+        </article>
+        <article class="card rv" style="--d:.3s">
+          <span class="num">04</span>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></div>
+          <h3>Aulas &amp; Workshop</h3><p>Professor especialista: formação e workshops para quem quer evoluir na arte.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3D MACHINE ============ -->
+  <section class="machine" id="maquina">
+    <div class="container machine-grid">
+      <div class="machine-text">
+        <p class="eyebrow rv">Precisão</p>
+        <h2 class="rv" style="--d:.1s">A arte em <span class="script gold">cada detalhe</span></h2>
+        <p class="lead rv" style="--d:.2s">Equipamento profissional, agulhas descartáveis e biossegurança total. A técnica do fine line exige controle milimétrico, e cada traço é pensado para durar.</p>
+        <ul class="feats rv" style="--d:.3s">
+          <li><b class="gold">01</b>Material 100% descartável</li>
+          <li><b class="gold">02</b>Máquina rotativa de alta precisão</li>
+          <li><b class="gold">03</b>Desenho exclusivo para você</li>
+        </ul>
+      </div>
+      <div class="m3d rv" id="m3d" style="--d:.2s">
+        <span class="halo" aria-hidden="true"></span>
+        <canvas id="machineCanvas" aria-label="Máquina de tatuagem 3D girando"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="gallery" id="trabalhos">
+    <div class="container">
+      <div class="head-center">
+        <p class="eyebrow center rv">Portfólio</p>
+        <h2 class="rv" style="--d:.1s">Trabalhos <span class="script gold">recentes</span></h2>
+        <p class="lead rv" style="--d:.2s">Uma seleção de tatuagens feitas no estúdio. Toque em uma imagem para ampliar.</p>
+      </div>
+      <div class="filters rv" role="group" aria-label="Filtrar trabalhos">
+        <button class="on" data-f="all">Todos</button>
+        <button data-f="floral">Floral</button>
+        <button data-f="fine">Fine line</button>
+        <button data-f="fauna">Fauna</button>
+        <button data-f="arte">Retratos &amp; Arte</button>
+      </div>
+      <div class="carousel rv" id="carousel" role="region" aria-roledescription="carrossel" aria-label="Trabalhos">
+        <button class="car-nav prev" aria-label="Trabalho anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="car-viewport"><div class="car-track" id="grid"></div></div>
+        <button class="car-nav next" aria-label="Próximo trabalho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        <p class="car-hint" aria-hidden="true"><i></i><span class="h-mouse">Passe o mouse para pausar · arraste para navegar</span><span class="h-touch">Toque e arraste para navegar</span></p>
+      </div>
+      <div class="more rv">
+        <a class="btn btn-ghost" href="https://www.instagram.com/robson.oficial520/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+          Ver mais no Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="process" id="como-funciona">
+    <div class="container">
+      <div class="head-center">
+        <p class="eyebrow center rv">Como funciona</p>
+        <h2 class="rv" style="--d:.1s">Planejar sua tattoo <span class="script gold">nunca foi tão fácil</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step rv"><div class="n">1</div><h3>Orçamento</h3><p>Você envia a ideia, o tamanho e o local do corpo. Rob analisa e passa o valor e as opções.</p></div>
+        <div class="step rv" style="--d:.15s"><div class="n">2</div><h3>Reserva</h3><p>Com tudo combinado, você garante sua data na agenda e o desenho é preparado sob medida.</p></div>
+        <div class="step rv" style="--d:.3s"><div class="n">3</div><h3>Sessão</h3><p>No dia marcado, é só chegar e curtir o processo. Você sai com a arte e todas as orientações de cuidado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta" id="contato">
+    <div class="container">
+      <p class="eyebrow center rv">Vamos criar juntos</p>
+      <h2 class="rv" style="--d:.1s">Sua próxima tattoo<br><span class="script gold">começa aqui</span></h2>
+      <p class="lead rv" style="--d:.2s">Conte sua ideia e receba um orçamento personalizado. Atendimento em São Paulo - Capital.</p>
+      <div class="actions rv" style="--d:.3s">
+        <a class="btn btn-gold" href="https://wa.me/5511975606334?text=Ol%C3%A1%20Rob!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20or%C3%A7amento%20de%20tattoo." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.37l-.36-.22-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/robson.oficial520/" target="_blank" rel="noopener">@robson.oficial520</a>
+      </div>
+      <div class="contact-list rv" style="--d:.4s">
+        <a href="https://www.instagram.com/robson.oficial520/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Instagram</a>
+        <a href="https://www.threads.net/@robson.oficial520" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M17 8.5C16 5.5 14 4 11.8 4 7.5 4 5 7.2 5 12s2.5 8 6.8 8c3.4 0 5.7-2 5.7-4.7 0-2.6-2-4-4.8-4-2.3 0-3.7 1.2-3.7 2.7 0 1.4 1.1 2.4 2.7 2.4 2.6 0 3.7-2.2 3.7-5.4"/></svg>Threads</a>
+        <a href="https://wa.me/5511975606334?text=Ol%C3%A1%20Rob!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20or%C3%A7amento%20de%20tattoo." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>(11) 97560-6334</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>São Paulo - Capital</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <img src="assets/logo.png" alt="Rob Tattoo Studio" width="78" height="56" loading="lazy">
+    <p>© <span id="y"></span> Rob Tattoo Studio. Todos os direitos reservados.</p>
+    <p class="credit">Desenvolvido por <a href="https://cassidori.dev" target="_blank" rel="noopener">cassidori.dev</a></p>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/5511975606334?text=Ol%C3%A1%20Rob!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20or%C3%A7amento%20de%20tattoo." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.37l-.36-.22-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></svg>
+</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visualizar trabalho">
+  <button class="x" id="lbX" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="nv prev" id="lbP" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="nv next" id="lbN" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  /* ---------- gallery data ---------- */
+  const works = [
+    ['t01','Armadura de cavaleiro','arte'], ['t02','Rosa nas costas','floral'],
+    ['t04','Ramo delicado','fine floral'], ['t05','Rosas no antebraço','floral'], ['t06','Retrato floral','arte floral'],
+    ['t07','Libélula','fine fauna'], ['t08','Lettering “Bença Vó”','fine'], ['t09','Rosto e borboleta','arte'],
+    ['t10','Rosa no ombro','floral'], ['t11','Lótus ornamental','fine floral'], ['t12','Onça entre flores','fauna floral'],
+    ['t13','Floral com mandala','floral'], ['t14','Mandala e flores','floral'], ['t15','Girassol e mandala','floral'],
+    ['t16','Onça e rosas','fauna floral'], ['t17','Água-viva','fauna fine']
+  ];
+  const tags = {floral:'Floral',fine:'Fine line',fauna:'Fauna',arte:'Arte'};
+  const grid = document.getElementById('grid'), car = document.getElementById('carousel'), vp = car.querySelector('.car-viewport');
+  let list = works.map((_, i) => i);
+  const tileHTML = (i, clone) => { const [f, t, c] = works[i]; return `
+    <button class="tile" data-i="${i}" ${clone ? 'aria-hidden="true" tabindex="-1"' : `aria-label="Ampliar: ${t}"`}>
+      <img src="assets/trabalhos/${f}.webp" alt="${clone ? '' : 'Tatuagem — ' + t}" loading="lazy" draggable="false" width="480" height="640">
+      <span class="shine"></span>
+      <span class="cap"><b>${t}</b><small>${tags[c.split(' ')[0]]}</small></span>
+    </button>`; };
+
+  /* ---------- carousel: seamless auto-scroll, pauses on hover/focus/touch ---------- */
+  let setW = 1, pos = 0;
+  const measure = () => {
+    const n = list.length, kids = grid.children; if (!n || kids.length <= n) return;
+    setW = kids[n].offsetLeft - kids[0].offsetLeft;               // width of one full set (incl. gap)
+    let copies = Math.round(kids.length / n);
+    while (setW * (copies - 1) < vp.clientWidth + 40 && copies < 12) { grid.insertAdjacentHTML('beforeend', list.map(i => tileHTML(i, true)).join('')); copies++; }
+    pos = ((pos % setW) + setW) % setW;
+  };
+  const render = () => { grid.innerHTML = list.map(i => tileHTML(i, false)).join('') + list.map(i => tileHTML(i, true)).join(''); measure(); };
+  render(); addEventListener('resize', measure);
+
+  const BASE = reduce ? 0 : 42;                                  // px per second
+  let speed = 0, nudge = 0, hover = false, focusIn = false, holdUntil = 0, drag = null, moved = 0, carInView = false, lastT = performance.now();
+  new IntersectionObserver(([e]) => { carInView = e.isIntersecting; }).observe(car);
+  car.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  car.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hover = false; });
+  car.addEventListener('focusin', () => { focusIn = true; });
+  car.addEventListener('focusout', () => { focusIn = false; });
+  vp.addEventListener('pointerdown', e => { drag = { x0: e.clientX, p0: pos }; moved = 0; nudge = 0; });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x0; moved = Math.max(moved, Math.abs(dx));
+    if (moved > 6) vp.classList.add('dragging');
+    pos = drag.p0 - dx;
+  });
+  const endDrag = () => { if (!drag) return; drag = null; vp.classList.remove('dragging'); holdUntil = performance.now() + 1800; };
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+  const stepW = () => grid.children.length > 1 ? grid.children[1].offsetLeft - grid.children[0].offsetLeft : 300;
+  car.querySelector('.car-nav.prev').addEventListener('click', () => { nudge -= stepW(); holdUntil = performance.now() + 2500; });
+  car.querySelector('.car-nav.next').addEventListener('click', () => { nudge += stepW(); holdUntil = performance.now() + 2500; });
+  const carLoop = now => {
+    const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+    const stop = hover || focusIn || drag || now < holdUntil || !carInView || document.getElementById('lb').classList.contains('open');
+    car.classList.toggle('paused', !!stop);
+    speed += ((stop ? 0 : BASE) - speed) * Math.min(1, dt * 5);    // eases to a stop and back
+    if (!drag) {
+      const m = nudge * Math.min(1, dt * 9); pos += m + speed * dt; nudge -= m;
+      if (Math.abs(nudge) < .5) { pos += nudge; nudge = 0; }
+    }
+    pos = ((pos % setW) + setW) % setW;
+    grid.style.transform = `translate3d(${-pos}px,0,0)`;
+    requestAnimationFrame(carLoop);
+  };
+  requestAnimationFrame(carLoop);
+
+  /* ---------- reveal ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* ---------- filters ---------- */
+  document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(o => o.classList.toggle('on', o === btn));
+    const f = btn.dataset.f;
+    list = works.map((w, i) => [w, i]).filter(([w]) => f === 'all' || w[2].split(' ').includes(f)).map(([, i]) => i);
+    grid.classList.add('swap');
+    setTimeout(() => { pos = 0; nudge = 0; render(); grid.classList.remove('swap'); }, 250);
+  }));
+
+  /* ---------- lightbox ---------- */
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  let cur = 0, lastFocus;
+  const visible = () => list;
+  const show = i => { cur = i; const [f,t] = works[i]; lbImg.src = `assets/trabalhos/${f}.webp`; lbImg.alt = `Tatuagem — ${t}`; lbCap.textContent = t; };
+  const step = d => { const v = visible(); show(v[(v.indexOf(cur) + d + v.length) % v.length]); };
+  const open = i => { lastFocus = document.activeElement; show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('lbX').focus(); };
+  const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
+  grid.addEventListener('click', e => { if (moved > 6 && e.detail) return; const t = e.target.closest('.tile'); if (t) open(+t.dataset.i); });
+  document.getElementById('lbX').onclick = close;
+  document.getElementById('lbP').onclick = () => step(-1);
+  document.getElementById('lbN').onclick = () => step(1);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  addEventListener('keydown', e => { if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  let sx = null;
+  lb.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+  lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); sx = null; });
+
+  /* ---------- nav ---------- */
+  const nav = document.getElementById('nav'), burger = document.getElementById('burger'), fab = document.getElementById('fab');
+  const setMenu = o => { document.body.classList.toggle('menu-open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Fechar menu' : 'Abrir menu'); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.onclick = () => setMenu(!document.body.classList.contains('menu-open'));
+  document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  /* ---------- black panther fur: procedural, seamless tile ---------- */
+  const fur = document.getElementById('fur');
+  const TILE = 576;
+  const makeFur = () => {
+    const S = 768, c = document.createElement('canvas'); c.width = c.height = S;
+    const g = c.getContext('2d');
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    g.fillStyle = '#070706'; g.fillRect(0, 0, S, S);
+    // faint rosettes, like the hidden spots on a real black panther
+    const blobs = [];
+    for (let i = 0; i < 9; i++) {
+      const cx = rnd() * S, cy = rnd() * S, R = 30 + rnd() * 14, k = 5 + (rnd() * 2 | 0);
+      for (let j = 0; j < k; j++) { const a = j / k * 6.283 + rnd() * .5; blobs.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R * .85, 9 + rnd() * 7]); }
+    }
+    const wd = (a, b) => { const d = Math.abs(a - b) % S; return d > S / 2 ? S - d : d; };
+    const inRos = (x, y) => blobs.some(([bx, by, r]) => { const dx = wd(x, bx), dy = wd(y, by); return dx * dx + dy * dy < r * r; });
+    const P = 6.283 / S;
+    const flow = (x, y) => 1.75 + .35 * Math.sin(x * P * 2 + Math.cos(y * P) * 1.5) + .25 * Math.cos(y * P * 3);
+    g.lineCap = 'round';
+    const N = S * S / 7;
+    for (let i = 0; i < N; i++) {
+      const x = rnd() * S, y = rnd() * S, a = flow(x, y), L = 7 + rnd() * 12, bend = (rnd() - .5) * .5;
+      const ros = inRos(x, y);
+      let v = 9 + Math.pow(rnd(), 2.6) * 66; if (ros) v *= .35;
+      const hi = !ros && rnd() < .04;
+      g.strokeStyle = hi ? `rgba(215,170,95,${.22 + rnd() * .25})` : `rgb(${v * 1.04 | 0},${v * .98 | 0},${v * .92 | 0})`;
+      g.lineWidth = .5 + rnd() * .9;
+      const ex = Math.cos(a) * L, ey = Math.sin(a) * L, mx2 = Math.cos(a + bend) * L * .5, my2 = Math.sin(a + bend) * L * .5;
+      for (const ox of (x < 24 ? [0, S] : x > S - 24 ? [0, -S] : [0]))
+        for (const oy of (y < 24 ? [0, S] : y > S - 24 ? [0, -S] : [0])) {
+          g.beginPath(); g.moveTo(x + ox, y + oy); g.quadraticCurveTo(x + ox + mx2, y + oy + my2, x + ox + ex, y + oy + ey); g.stroke();
+        }
+    }
+    c.toBlob(b => { fur.style.backgroundImage = `url(${URL.createObjectURL(b)})`; fur.classList.add('on'); });
+  };
+  (window.requestIdleCallback || setTimeout)(makeFur);
+
+  /* ---------- scroll: nav state ---------- */
+  let mx = 0, my = 0, tx = 0, ty = 0, sy = scrollY;
+  const onScroll = () => {
+    sy = scrollY;
+    nav.classList.toggle('scrolled', sy > 30);
+    fab.classList.toggle('show', sy > innerHeight * .8);
+  };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---------- cursor glow ---------- */
+  const glow = document.getElementById('glow');
+  addEventListener('pointermove', e => {
+    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+    glow.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+  }, {passive:true});
+
+  /* ---------- gold sparks canvas ---------- */
+  const cv = document.getElementById('sparks'), ctx = cv.getContext('2d');
+  let W, H, DPR, parts = [];
+  const resize = () => {
+    DPR = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
+    const n = Math.round(Math.min(90, innerWidth / 14));
+    parts = Array.from({length:n}, () => spawn(true));
+  };
+  const spawn = init => ({
+    x: Math.random() * W, y: init ? Math.random() * H : H + 10 * DPR,
+    r: (Math.random() * 1.6 + .4) * DPR, vy: -(Math.random() * .45 + .15) * DPR, vx: (Math.random() - .5) * .25 * DPR,
+    a: Math.random() * .6 + .25, ph: Math.random() * Math.PI * 2, tw: Math.random() * .03 + .01
+  });
+  addEventListener('resize', resize); resize();
+
+  const sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
+  { const sg = sprite.getContext('2d'), gr = sg.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(255,228,160,1)'); gr.addColorStop(.35, 'rgba(220,165,70,.5)'); gr.addColorStop(1, 'rgba(200,140,40,0)');
+    sg.fillStyle = gr; sg.fillRect(0, 0, 64, 64); }
+  const tick = () => {
+    // fur parallax (seamless: wraps every tile)
+    tx += (mx - tx) * .05; ty += (my - ty) * .05;
+    fur.style.transform = `translate3d(${tx * -16}px,${-((sy * .18) % TILE) + ty * -12}px,0)`;
+    // sparks
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const s of parts) {
+      s.x += s.vx + Math.sin(s.ph) * .2 * DPR; s.y += s.vy; s.ph += s.tw;
+      if (s.y < -10) Object.assign(s, spawn(false));
+      const al = s.a * (.55 + .45 * Math.sin(s.ph * 2));
+      ctx.globalAlpha = al; ctx.drawImage(sprite, s.x - s.r * 4, s.y - s.r * 4, s.r * 8, s.r * 8);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  };
+  if (reduce) { onScroll(); } else requestAnimationFrame(tick);
+})();
+</script>
+
+<!-- ============ 3D TATTOO MACHINE (three.js) ============ -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const wrap = document.getElementById('m3d'), canvas = document.getElementById('machineCanvas');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+catch (e) { wrap.style.display = 'none'; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+const camera = new THREE.PerspectiveCamera(30, 1, .1, 100);
+camera.position.set(0, 0, 14);
+
+const key = new THREE.PointLight(0xffd58a, 55, 40); key.position.set(5, 4, 6); scene.add(key);
+const rim = new THREE.PointLight(0xc8954a, 45, 40); rim.position.set(-6, -1, -4); scene.add(rim);
+const topL = new THREE.DirectionalLight(0xffffff, .9); topL.position.set(-3, 6, 5); scene.add(topL);
+scene.add(new THREE.AmbientLight(0xffffff, .12));
+
+/* materials: black + gold palette */
+const plastic = new THREE.MeshPhysicalMaterial({ color: 0x141414, roughness: .62, metalness: .05, clearcoat: .3, clearcoatRoughness: .45 });
+const rubber  = new THREE.MeshStandardMaterial({ color: 0x0c0c0c, roughness: .85, metalness: 0 });
+const knobMat = new THREE.MeshStandardMaterial({ color: 0x0f0f0f, roughness: .55, metalness: .2, flatShading: true });
+const gold    = new THREE.MeshStandardMaterial({ color: 0xd4a95a, metalness: 1, roughness: .2 });
+const chrome  = new THREE.MeshStandardMaterial({ color: 0xf1ede4, metalness: 1, roughness: .1 });
+const clear   = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: .25, roughness: .05, transparent: true, opacity: .3, depthWrite: false });
+const darkHole = new THREE.MeshBasicMaterial({ color: 0x000000 });
+
+const machine = new THREE.Group();
+const put = (geo, mat, [x, y, z] = [0, 0, 0], [rx, ry, rz] = [0, 0, 0]) => {
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); machine.add(m); return m;
+};
+const rod = (a, b, r, mat) => {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 16), mat);
+  m.position.copy(A).add(B).multiplyScalar(.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  machine.add(m); return m;
+};
+const X = [0, 0, Math.PI / 2]; // cylinder lying along the x axis
+
+/* motor housing (the "handle" on top) */
+put(new RoundedBoxGeometry(3.4, 1.25, 1.15, 6, .48), plastic, [2.25, 2.45, 0]);
+put(new THREE.CylinderGeometry(.5, .5, .05, 48), gold, [.58, 2.45, 0], X);          // gold front trim
+/* rear RCA connector */
+put(new THREE.CylinderGeometry(.2, .2, .32, 32), chrome, [4.1, 2.4, 0], X);
+put(new THREE.CylinderGeometry(.22, .22, .07, 32), gold, [3.97, 2.4, 0], X);
+put(new THREE.CylinderGeometry(.09, .09, .02, 16), darkHole, [4.265, 2.4, 0], X);
+/* front: drive shaft + eccentric + gold o-ring */
+put(new THREE.CylinderGeometry(.07, .07, .3, 16), chrome, [.45, 2.62, 0], X);
+put(new THREE.CylinderGeometry(.16, .16, .12, 32), chrome, [.33, 2.62, 0], X);
+const oring = put(new THREE.TorusGeometry(.17, .05, 16, 40), gold, [.33, 2.62, 0], [0, Math.PI / 2, 0]);
+/* needle bar: eccentric -> tube, then inside the clear tube */
+rod([.31, 2.55, 0], [.02, 1.45, 0], .035, chrome);
+rod([0, 1.48, 0], [0, -3.2, 0], .02, chrome);
+
+/* curved frame arm with slots (extruded) */
+const s = new THREE.Shape();
+s.moveTo(-.6, .2); s.lineTo(.6, .2);
+s.quadraticCurveTo(2.4, .3, 3.3, 1.95);
+s.lineTo(.95, 1.95);
+s.quadraticCurveTo(.65, 1.7, .6, 1.0);
+s.lineTo(-.6, 1.0); s.lineTo(-.6, .2);
+[[1.4, 1.1], [1.88, 1.2], [2.36, 1.38]].forEach(([hx, hy]) => {
+  const h = new THREE.Path(); h.absellipse(hx, hy, .1, .32, 0, Math.PI * 2, false, -.5); s.holes.push(h);
+});
+const arm = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .5, bevelEnabled: true, bevelThickness: .06, bevelSize: .05, bevelSegments: 4, curveSegments: 32 }), plastic);
+arm.position.z = -.25; machine.add(arm);
+
+/* adjustment knob on the side of the arm */
+put(new THREE.CylinderGeometry(.15, .15, .18, 24), chrome, [-.68, .6, 0], X);
+put(new THREE.CylinderGeometry(.38, .38, .42, 12), knobMat, [-.97, .6, 0], X);
+put(new THREE.CylinderGeometry(.2, .2, .03, 32), gold, [-1.19, .6, 0], X);
+
+/* clear tube through the arm */
+put(new THREE.CylinderGeometry(.17, .17, 2.3, 40, 1, true), clear, [0, .35, 0]);
+put(new THREE.CylinderGeometry(.21, .21, .12, 40), gold, [0, -.78, 0]);
+
+/* grip with ridges */
+const gp = [[0, -3.05], [.3, -3.05], [.4, -2.9], [.45, -2.4], [.42, -1.6], [.47, -1.1], [.4, -.86], [.22, -.78], [0, -.78]].map(([x, y]) => new THREE.Vector2(x, y));
+put(new THREE.LatheGeometry(gp, 64), rubber);
+for (let i = 0; i < 8; i++) { const y = -2.75 + i * .15; put(new THREE.TorusGeometry(.445 - Math.abs(-2.2 - y) * .02, .022, 8, 48), rubber, [0, y, 0], [Math.PI / 2, 0, 0]); }
+
+/* clear needle cartridge tip + needle */
+const tp = [[0, -4.4], [.05, -4.4], [.09, -4.1], [.2, -3.25], [.27, -3.05], [0, -3.05]].map(([x, y]) => new THREE.Vector2(x, y));
+put(new THREE.LatheGeometry(tp, 48), clear);
+const needle = put(new THREE.CylinderGeometry(.012, .003, .38, 12), chrome, [0, -4.45, 0]);
+
+/* engraved gold lettering */
+const label = (text, w, h, font) => {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = Math.round(1024 * h / w);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = font; g.fillText(text, c.width / 2, c.height / 2 + 4);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map: tex, color: 0xe2b96a, metalness: 1, roughness: .25, transparent: true, alphaTest: .3, polygonOffset: true, polygonOffsetFactor: -2 });
+};
+document.fonts.load('600 90px Cinzel').catch(() => {}).finally(() => {
+  const m = label('ROB TATTOO', 2.1, .26, '600 104px Cinzel, serif');
+  put(new THREE.PlaneGeometry(2.1, .26), m, [2.3, 2.45, .577]);
+  put(new THREE.PlaneGeometry(2.1, .26), m, [2.3, 2.45, -.577], [0, Math.PI, 0]);
+  const m2 = label('ROB', .62, .26, '600 300px Cinzel, serif');
+  put(new THREE.PlaneGeometry(.62, .26), m2, [-.3, .6, .312]);
+});
+
+/* centre & pose: tip down-left, body up-right (like a hand-held rotary) */
+machine.position.set(-1.55, .75, 0);
+const tilt = new THREE.Group(); tilt.rotation.z = -.38; tilt.add(machine);
+const spinner = new THREE.Group(); spinner.scale.setScalar(.82); spinner.add(tilt); scene.add(spinner);
+
+/* gold dust */
+const N = 160, pos = new Float32Array(N * 3);
+for (let i = 0; i < N; i++) { const r = 2.4 + Math.random() * 2.4, a = Math.random() * 6.28, h = (Math.random() - .5) * 7;
+  pos.set([Math.cos(a) * r, h, Math.sin(a) * r], i * 3); }
+const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xf5dc9f, size: .05, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false }));
+scene.add(dust);
+
+const resize = () => { const sz = wrap.clientWidth; renderer.setSize(sz, sz, false); camera.aspect = 1; camera.updateProjectionMatrix(); };
+new ResizeObserver(resize).observe(wrap); resize();
+
+/* interaction: hover tilts + buzz, drag spins (touch keeps vertical scroll) */
+let tx = 0, ty = 0, cx = 0, cy = 0, off = 0, vel = 0, drag = null, hover = false;
+wrap.addEventListener('pointerenter', () => hover = true);
+wrap.addEventListener('pointerleave', () => { hover = false; tx = ty = 0; });
+wrap.addEventListener('pointermove', e => {
+  const r = wrap.getBoundingClientRect();
+  tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5;
+  if (drag !== null) { vel = (e.clientX - drag) * .012; off += vel; drag = e.clientX; }
+});
+wrap.addEventListener('pointerdown', e => { drag = e.clientX; });
+addEventListener('pointerup', () => drag = null);
+
+let visible = false;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(wrap);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  if (!visible) return;
+  const t = clock.getElapsedTime();
+  cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+  if (drag === null) { off += vel; vel *= .93; }
+  const sway = reduce ? 0 : Math.sin(t * .45) * .75;   // showcase sway; drag adds free rotation
+  spinner.rotation.y = -.35 + sway + off + cx * .6;
+  spinner.rotation.x = cy * .4;
+  spinner.position.y = reduce ? 0 : Math.sin(t * 1.2) * .12;
+  if (!reduce) {
+    needle.position.y = -4.45 - Math.abs(Math.sin(t * 60)) * .07;   // needle running
+    oring.rotation.x = t * 40;                                      // eccentric spinning
+    const b = hover ? .012 : 0;                                      // buzz while hovered
+    machine.position.x = -1.55 + (Math.random() - .5) * b; machine.position.y = .75 + (Math.random() - .5) * b;
+  }
+  dust.rotation.y = t * .05;
+  key.position.x = 5 + Math.sin(t * .7) * 2;
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
