@@ -622,23 +622,32 @@ footer .credit a:hover{border-color:var(--gold)}
     const g = c.getContext('2d');
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     g.fillStyle = '#070706'; g.fillRect(0, 0, S, S);
-    // faint rosettes, like the hidden spots on a real black panther
+    // rosettes: the spots that show through a black panther's coat when light hits it
     const blobs = [];
-    for (let i = 0; i < 9; i++) {
-      const cx = rnd() * S, cy = rnd() * S, R = 30 + rnd() * 14, k = 5 + (rnd() * 2 | 0);
-      for (let j = 0; j < k; j++) { const a = j / k * 6.283 + rnd() * .5; blobs.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R * .85, 9 + rnd() * 7]); }
+    for (let i = 0; i < 14; i++) {
+      const cx = rnd() * S, cy = rnd() * S, R = 30 + rnd() * 16, k = 5 + (rnd() * 3 | 0);
+      for (let j = 0; j < k; j++) { const a = j / k * 6.283 + rnd() * .5; blobs.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R * .85, 10 + rnd() * 8]); }
     }
+    for (let i = 0; i < 22; i++) blobs.push([rnd() * S, rnd() * S, 5 + rnd() * 5]); // small solid spots between rosettes
     const wd = (a, b) => { const d = Math.abs(a - b) % S; return d > S / 2 ? S - d : d; };
-    const inRos = (x, y) => blobs.some(([bx, by, r]) => { const dx = wd(x, bx), dy = wd(y, by); return dx * dx + dy * dy < r * r; });
+    // distance to the nearest spot, in spot radii (<1 inside, ~1-1.5 on the lit rim)
+    const spot = (x, y) => {
+      let m = 9;
+      for (const [bx, by, r] of blobs) { const dx = wd(x, bx), dy = wd(y, by); const q = Math.sqrt(dx * dx + dy * dy) / r; if (q < m) m = q; }
+      return m + (rnd() - .5) * .3; // jitter so edges look like hair, not a cut-out
+    };
+    const ss = (a, b, t) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
     const P = 6.283 / S;
     const flow = (x, y) => 1.75 + .35 * Math.sin(x * P * 2 + Math.cos(y * P) * 1.5) + .25 * Math.cos(y * P * 3);
     g.lineCap = 'round';
     const N = S * S / 7;
     for (let i = 0; i < N; i++) {
       const x = rnd() * S, y = rnd() * S, a = flow(x, y), L = 7 + rnd() * 12, bend = (rnd() - .5) * .5;
-      const ros = inRos(x, y);
-      let v = 9 + Math.pow(rnd(), 2.6) * 66; if (ros) v *= .35;
-      const hi = !ros && rnd() < .04;
+      const q = spot(x, y);
+      const dark = 1 - ss(.55, 1.05, q), rim = ss(.85, 1.1, q) * (1 - ss(1.2, 1.6, q));
+      let v = 9 + Math.pow(rnd(), 2.6) * 66;
+      v = v * (1 - dark * .8) * (1 + rim * .4) + rim * 6;
+      const hi = dark < .5 && rnd() < .04 + rim * .08;
       g.strokeStyle = hi ? `rgba(215,170,95,${.22 + rnd() * .25})` : `rgb(${v * 1.04 | 0},${v * .98 | 0},${v * .92 | 0})`;
       g.lineWidth = .5 + rnd() * .9;
       const ex = Math.cos(a) * L, ey = Math.sin(a) * L, mx2 = Math.cos(a + bend) * L * .5, my2 = Math.sin(a + bend) * L * .5;
