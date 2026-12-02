@@ -622,20 +622,34 @@ footer .credit a:hover{border-color:var(--gold)}
     const g = c.getContext('2d');
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     g.fillStyle = '#070706'; g.fillRect(0, 0, S, S);
-    // rosettes: the spots that show through a black panther's coat when light hits it
-    const blobs = [];
-    for (let i = 0; i < 14; i++) {
-      const cx = rnd() * S, cy = rnd() * S, R = 30 + rnd() * 16, k = 5 + (rnd() * 3 | 0);
-      for (let j = 0; j < k; j++) { const a = j / k * 6.283 + rnd() * .5; blobs.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R * .85, 10 + rnd() * 8]); }
-    }
-    for (let i = 0; i < 22; i++) blobs.push([rnd() * S, rnd() * S, 5 + rnd() * 5]); // small solid spots between rosettes
+    // rosettes like a real melanistic jaguar: dense, broken rings of elongated spots with a coppery centre
     const wd = (a, b) => { const d = Math.abs(a - b) % S; return d > S / 2 ? S - d : d; };
+    const ros = [], blobs = [];
+    for (let t = 0; t < 4000 && ros.length < 46; t++) {
+      const cx = rnd() * S, cy = rnd() * S, R = 17 + rnd() * 11;
+      if (ros.some(([x, y, r]) => Math.hypot(wd(cx, x), wd(cy, y)) < (R + r) * 1.25)) continue;
+      ros.push([cx, cy, R]);
+      const k = 4 + (rnd() * 3 | 0), rot = rnd() * 6.283, sq = .8 + rnd() * .2;
+      for (let j = 0; j < k; j++) {
+        if (rnd() < .15) continue; // gaps keep the ring open
+        const ang = rot + j / k * 6.283 + (rnd() - .5) * .5;
+        blobs.push([cx + Math.cos(ang) * R, cy + Math.sin(ang) * R * sq, 6 + rnd() * 4.5, ang + 1.571, 1.4 + rnd() * .8]);
+      }
+      if (rnd() < .5) blobs.push([cx + (rnd() - .5) * R * .5, cy + (rnd() - .5) * R * .5, 2.5 + rnd() * 2.5, 0, 1]); // dot inside
+    }
+    for (let i = 0; i < 70; i++) blobs.push([rnd() * S, rnd() * S, 3 + rnd() * 4, rnd() * 6.283, 1 + rnd() * .6]); // small spots between rosettes
     // distance to the nearest spot, in spot radii (<1 inside, ~1-1.5 on the lit rim)
     const spot = (x, y) => {
       let m = 9;
-      for (const [bx, by, r] of blobs) { const dx = wd(x, bx), dy = wd(y, by); const q = Math.sqrt(dx * dx + dy * dy) / r; if (q < m) m = q; }
+      for (const [bx, by, r, an, el] of blobs) {
+        const dx = wd(x, bx), dy = wd(y, by); if (dx > r * el * 1.6 || dy > r * el * 1.6) continue;
+        const sx = x - bx, sy2 = y - by, sgx = Math.abs(sx) > S / 2 ? -Math.sign(sx) * dx : sx, sgy = Math.abs(sy2) > S / 2 ? -Math.sign(sy2) * dy : sy2;
+        const u = (sgx * Math.cos(an) + sgy * Math.sin(an)) / el, v2 = -sgx * Math.sin(an) + sgy * Math.cos(an);
+        const q = Math.sqrt(u * u + v2 * v2) / r; if (q < m) m = q;
+      }
       return m + (rnd() - .5) * .3; // jitter so edges look like hair, not a cut-out
     };
+    const core = (x, y) => ros.some(([cx, cy, R]) => Math.hypot(wd(x, cx), wd(y, cy)) < R * .78);
     const ss = (a, b, t) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
     const P = 6.283 / S;
     const flow = (x, y) => 1.75 + .35 * Math.sin(x * P * 2 + Math.cos(y * P) * 1.5) + .25 * Math.cos(y * P * 3);
@@ -646,9 +660,13 @@ footer .credit a:hover{border-color:var(--gold)}
       const q = spot(x, y);
       const dark = 1 - ss(.55, 1.05, q), rim = ss(.85, 1.1, q) * (1 - ss(1.2, 1.6, q));
       let v = 9 + Math.pow(rnd(), 2.6) * 66;
-      v = v * (1 - dark * .8) * (1 + rim * .4) + rim * 6;
-      const hi = dark < .5 && rnd() < .04 + rim * .08;
-      g.strokeStyle = hi ? `rgba(215,170,95,${.22 + rnd() * .25})` : `rgb(${v * 1.04 | 0},${v * .98 | 0},${v * .92 | 0})`;
+      v = v * (1 - dark * .9) * (1 + rim * .4) + rim * 6;
+      const warm = dark < .3 && core(x, y);
+      if (warm) v = v * 1.24 + 5;
+      const hi = dark < .5 && rnd() < .04 + rim * .08 + (warm ? .02 : 0);
+      g.strokeStyle = hi ? `rgba(215,170,95,${.22 + rnd() * .25})`
+        : warm ? `rgb(${v * 1.24 | 0},${v * .96 | 0},${v * .72 | 0})`
+        : `rgb(${v * 1.04 | 0},${v * .98 | 0},${v * .92 | 0})`;
       g.lineWidth = .5 + rnd() * .9;
       const ex = Math.cos(a) * L, ey = Math.sin(a) * L, mx2 = Math.cos(a + bend) * L * .5, my2 = Math.sin(a + bend) * L * .5;
       for (const ox of (x < 24 ? [0, S] : x > S - 24 ? [0, -S] : [0]))
